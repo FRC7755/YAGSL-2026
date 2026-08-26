@@ -1,9 +1,9 @@
 {
   "location": {
-    "front": -12,
-    "left": 12
+    "front": -10.75,
+    "left": 10.75
   },
-  "absoluteEncoderOffset": 18.193,
+  "absoluteEncoderOffset": 17.66,
   "drive": {
     "type": "sparkmax_neo",
     "id": 4,
@@ -15,12 +15,12 @@
   },
   "angle": {
     "type": "sparkmax_neo",
-    "id": 8,
+    "id": 3,
     "canbus": null
   },
   "encoder": {
     "type": "cancoder",
-    "id": 12,
+    "id": 10,
     "canbus": null
   },
   "absoluteEncoderInverted": false

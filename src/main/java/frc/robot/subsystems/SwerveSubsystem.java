@@ -13,6 +13,8 @@ import java.util.function.Supplier;
 
 import edu.wpi.first.wpilibj.Filesystem;
 import swervelib.parser.SwerveParser;
+import swervelib.telemetry.SwerveDriveTelemetry;
+import swervelib.telemetry.SwerveDriveTelemetry.TelemetryVerbosity;
 import swervelib.SwerveDrive;
 import swervelib.SwerveInputStream;
 import edu.wpi.first.math.geometry.Pose2d;
@@ -30,6 +32,8 @@ public class SwerveSubsystem extends SubsystemBase {
   SwerveDrive swerveDrive;
 
   public SwerveSubsystem() {
+    SwerveDriveTelemetry.verbosity = TelemetryVerbosity.HIGH;
+
     try
     {
       swerveDrive = new SwerveParser(directory).createSwerveDrive(Constants.maxSpeed, new Pose2d(new Translation2d(Meter.of(1),
@@ -90,4 +94,11 @@ public class SwerveSubsystem extends SubsystemBase {
       swerveDrive.driveFieldOriented(velocity.get());;
     });
   }
+
+  public void zeroGyro()
+  {
+    swerveDrive.zeroGyro();
+    System.out.println("Gyro Zeroed");
+  }
+
 }
